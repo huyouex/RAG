@@ -1,3 +1,10 @@
 .venv/
 data/
 __pycache__/
+.pytest_cache/
+
+# API key 等私密配置，绝不能推到 GitHub
+.env
+
+# macOS
+.DS_Store
