@@ -33,6 +33,9 @@ pip install -r requirements.txt
 # 把年报 PDF 放进 data/raw/，然后分块
 python -m src.ingest data/raw
 
+# 随机抽 20 个 chunk 肉眼检查
+python -m src.sample_chunks data/chunks/<文件名>.jsonl -n 20
+
 # 跑测试
 python -m pytest tests -q
 ```

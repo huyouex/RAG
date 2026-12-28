@@ -254,7 +254,11 @@ def main() -> None:
     parser.add_argument("--overlap", type=int, default=150)
     args = parser.parse_args()
 
-    pdfs = sorted(args.input.glob("*.pdf")) if args.input.is_dir() else [args.input]
+    # 巨潮资讯网下载的文件扩展名是大写 .PDF，所以不区分大小写
+    if args.input.is_dir():
+        pdfs = sorted(p for p in args.input.iterdir() if p.suffix.lower() == ".pdf")
+    else:
+        pdfs = [args.input]
     if not pdfs:
         raise SystemExit(f"{args.input} 里没有 PDF")
 
