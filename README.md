@@ -26,8 +26,12 @@ PDF 年报 → ingest（清洗 + 分块）→ embedding → Chroma
 
 ## 本地运行
 
+建议用 Python 3.11 或 3.12（后面装 torch 和 chromadb 最省事）。
+
+**macOS / Linux**
+
 ```bash
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 # 把年报 PDF 放进 data/raw/，然后分块
@@ -38,6 +42,18 @@ python -m src.sample_chunks data/chunks/<文件名>.jsonl -n 20
 
 # 跑测试
 python -m pytest tests -q
+```
+
+**Windows（PowerShell）**
+
+不激活虚拟环境，直接用 `.venv\Scripts\python`，省得碰到脚本执行策略的报错。
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install pypdf pytest   # 第 1 周只要这两个
+.venv\Scripts\python -m pytest tests -q
+.venv\Scripts\python -m src.ingest data\raw
+.venv\Scripts\python -m src.sample_chunks data\chunks\<文件名>.jsonl -n 20
 ```
 
 ## 遇到的问题和取舍
